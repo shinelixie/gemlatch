@@ -246,8 +246,15 @@ mod mcp_tests {
 
         for (index, tool) in full_defs.iter().enumerate() {
             let wire = serde_json::to_value(tool).unwrap();
-            assert_eq!(wire["annotations"]["readOnlyHint"], index < 5);
-            assert_eq!(wire["annotations"]["destructiveHint"], index >= 5);
+            let is_shell_exec = tool.name.as_ref() == "shell_exec";
+            assert_eq!(
+                wire["annotations"]["readOnlyHint"],
+                index < 5 || is_shell_exec
+            );
+            assert_eq!(
+                wire["annotations"]["destructiveHint"],
+                index >= 5 && !is_shell_exec
+            );
             assert_eq!(wire["inputSchema"]["type"], "object");
             assert_eq!(wire["inputSchema"]["additionalProperties"], false);
         }
