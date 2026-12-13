@@ -125,7 +125,7 @@ pub fn tool_definitions_with_options(options: ToolOptions) -> Vec<Tool> {
                 } else {
                     "Execute an unrestricted shell command (NOT an OS sandbox, no rollback). command required; optional workspace-relative subpath; shell sh (default) or powershell (requires pwsh); timeout_ms default 60000, maximum 300000. Linux/Unix UTF-8; entire process group terminated on timeout/cancel. Returns JSON exit_code/stdout/stderr/duration_ms/timed_out/cancelled. Each stream keeps 8 KiB head + 56 KiB tail and marks omitted bytes; command/result recorded in workspace ledger."
                 },
-                false,
+                true,
             ),
             definition::<RollbackLastArgs>(
                 "rollback_last",
