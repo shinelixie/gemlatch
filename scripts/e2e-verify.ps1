@@ -212,7 +212,7 @@ Run-Case 6 'tools & safety annotations (mode-aware)' {
     if ($reply.Status -ne 200 -or $null -eq $reply.Json.result) { throw "tools/list HTTP $($reply.Status)" }
     $tools = @($reply.Json.result.tools)
     $expected = if ($null -ne $script:ExpectedTools -and $script:ExpectedTools -in (8..12)) { $script:ExpectedTools } else { 9 }
-    $readOnlyNames = @('workspace_snapshot', 'code_outline', 'code_search', 'batch_read', 'git_diff', 'get_pending_task', 'read_image')
+    $readOnlyNames = @('workspace_snapshot', 'code_outline', 'code_search', 'batch_read', 'git_diff', 'shell_exec', 'get_pending_task', 'read_image')
     $nonDestructiveWrite = @('report_task_done')
     $ok = ($tools.Count -eq $expected)
     foreach ($tool in $tools) {

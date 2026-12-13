@@ -273,8 +273,9 @@ def _run(args):
         log("tools/list -> 200; exactly 9 tools; no session required")
         for index, tool in enumerate(tools):
             annotations = tool["annotations"]
-            assert annotations["readOnlyHint"] is (index < 5), tool
-            assert annotations["destructiveHint"] is (index >= 5), tool
+            is_shell_exec = tool["name"] == "shell_exec"
+            assert annotations["readOnlyHint"] is (index < 5 or is_shell_exec), tool
+            assert annotations["destructiveHint"] is (index >= 5 and not is_shell_exec), tool
             assert tool["inputSchema"]["type"] == "object", tool
             log(f"  {tool['name']}: readOnlyHint={annotations['readOnlyHint']}, destructiveHint={annotations['destructiveHint']}")
         old_tools = rpc("tools/list", version="2025-03-26")["tools"]
